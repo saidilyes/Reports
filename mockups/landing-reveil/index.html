@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reply Landing — Réveil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { 
+      height: 100%; 
+      overflow: hidden; 
+      background: #0a0a0f; 
+      font-family: 'Space Grotesk', sans-serif;
+      color: #e8e8ed;
+    }
+
+    /* ========== STAGE CONTAINER ========== */
+    .stage {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ========== RUNNER (Reply logo - Naruto run silhouette) ========== */
+    .runner {
+      position: absolute;
+      left: 15%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 80px;
+      height: 80px;
+      z-index: 10;
+      animation: run-across 2.5s ease-in-out forwards;
+      animation-play-state: paused;
+    }
+
+    .stage.phase-run .runner { animation-play-state: running; }
+
+    /* Naruto run pose - simplified stick figure */
+    .runner svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 4px 12px rgba(120, 80, 255, 0.4));
+    }
+
+    .runner .body { fill: #7860ff; }
+    .runner .arm { fill: #9b85ff; }
+    .runner .leg { fill: #7860ff; }
+    .runner .head { fill: #b8a8ff; }
+
+    @keyframes run-across {
+      0%   { left: 15%; opacity: 1; transform: translateY(-50%) scale(1); }
+      70%  { left: 42%; opacity: 1; transform: translateY(-50%) scale(1); }
+      85%  { left: 48%; opacity: 0.9; transform: translateY(-50%) scale(0.8); }
+      100% { left: 50%; opacity: 0; transform: translateY(-50%) scale(0.3); }
+    }
+
+    /* ========== SCREEN / MONITOR ========== */
+    .screen {
+      position: absolute;
+      right: 20%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 320px;
+      height: 180px;
+      border: 3px solid #2a2a3a;
+      border-radius: 8px;
+      background: #12121a;
+      overflow: hidden;
+      z-index: 5;
+      box-shadow: 0 0 60px rgba(120, 80, 255, 0.1);
+      animation: screen-glow 2.5s ease-in-out 2.2s forwards;
+      animation-play-state: paused;
+    }
+
+    .stage.phase-run .screen { animation-play-state: running; }
+
+    @keyframes screen-glow {
+      0%, 80% { box-shadow: 0 0 60px rgba(120, 80, 255, 0.1); background: #12121a; }
+      90%  { box-shadow: 0 0 100px rgba(120, 80, 255, 0.5); background: #1a1a2a; }
+      100% { box-shadow: 0 0 120px rgba(100, 60, 255, 0.6); }
+    }
+
+    /* ========== PRISM OVERLAY (appears after plunge) ========== */
+    .prism-overlay {
+      position: absolute;
+      inset: 0;
+      background: #0a0a0f;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 2rem;
+      animation: prism-fade-in 1.5s ease-out 3s forwards;
+      animation-play-state: paused;
+    }
+
+    .stage.phase-prism .prism-overlay { 
+      opacity: 1; 
+      pointer-events: auto;
+      animation: none;
+    }
+
+    @keyframes prism-fade-in {
+      0%   { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* Prism SVG - Pink Floyd style */
+    .prism-svg {
+      width: 320px;
+      height: 320px;
+      opacity: 0.95;
+      filter: drop-shadow(0 0 30px rgba(120, 80, 255, 0.2));
+    }
+
+    .prism-beam {
+      transform-origin: 160px 160px;
+      opacity: 0.5;
+      animation: beam-pulse 3s ease-in-out infinite;
+    }
+
+    .prism-beam:nth-child(odd) { animation-delay: 0.5s; }
+    .prism-beam:nth-child(3n) { animation-delay: 1s; }
+
+    @keyframes beam-pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.75; }
+    }
+
+    /* Progressive tagline */
+    .tagline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: rgba(232, 232, 237, 0.9);
+    }
+
+    .tagline span {
+      opacity: 0;
+      animation: tagline-reveal 0.6s ease-out forwards;
+    }
+
+    .tagline span:nth-child(1) { animation-delay: 4.2s; }
+    .tagline span:nth-child(2) { animation-delay: 4.6s; }
+    .tagline span:nth-child(3) { animation-delay: 5.0s; }
+    .tagline span:nth-child(4) { animation-delay: 5.4s; }
+    .tagline span:nth-child(5) { animation-delay: 5.8s; }
+    .tagline span:nth-child(6) { animation-delay: 6.2s; }
+
+    .stage.phase-prism .tagline span {
+      animation-delay: 0s, 0.3s, 0.6s, 0.9s, 1.2s, 1.5s !important;
+    }
+
+    @keyframes tagline-reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .tagline .dot { opacity: 0.5; animation: none; }
+
+    /* ========== CONTROLS (for demo) ========== */
+    .controls {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.75rem;
+      z-index: 100;
+    }
+
+    .controls button {
+      padding: 0.5rem 1rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid #3a3a4a;
+      border-radius: 6px;
+      background: #1a1a2a;
+      color: #e8e8ed;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .controls button:hover {
+      background: #2a2a3a;
+      border-color: #7860ff;
+      color: #b8a8ff;
+    }
+
+    /* ========== PHASE STATES ========== */
+    .stage.phase-prism .runner,
+    .stage.phase-prism .screen {
+      visibility: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- Naruto run character (Reply logo placeholder) -->
+    <div class="runner">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- Naruto run pose: body leaning forward, arms backward -->
+        <ellipse class="head" cx="50" cy="22" rx="12" ry="14"/>
+        <path class="body" d="M 50 36 L 50 70 Q 52 75 48 72 L 48 68 Z"/>
+        <!-- Arms stretched back -->
+        <path class="arm" d="M 48 42 Q 20 50 15 55 L 18 58 Q 45 52 48 48 Z"/>
+        <path class="arm" d="M 52 42 Q 80 50 85 55 L 82 58 Q 55 52 52 48 Z"/>
+        <!-- Legs running -->
+        <path class="leg" d="M 46 68 L 40 95 L 44 96 L 50 72 Z"/>
+        <path class="leg" d="M 54 68 L 60 95 L 56 96 L 50 72 Z"/>
+      </svg>
+    </div>
+
+    <!-- Screen / Monitor -->
+    <div class="screen"></div>
+
+    <!-- Prism overlay (Pink Floyd style) -->
+    <div class="prism-overlay">
+      <svg class="prism-svg" viewBox="0 0 320 320">
+        <defs>
+          <linearGradient id="beam1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#fff;stop-opacity:0.95"/>
+            <stop offset="25%" style="stop-color:#ff6b6b;stop-opacity:0.85"/>
+            <stop offset="50%" style="stop-color:#ffd93d;stop-opacity:0.7"/>
+            <stop offset="75%" style="stop-color:#6bcb77;stop-opacity:0.5"/>
+            <stop offset="100%" style="stop-color:#4d96ff;stop-opacity:0.35"/>
+          </linearGradient>
+          <linearGradient id="beam2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#fff;stop-opacity:0.85"/>
+            <stop offset="35%" style="stop-color:#ffd93d;stop-opacity:0.75"/>
+            <stop offset="65%" style="stop-color:#6bcb77;stop-opacity:0.55"/>
+            <stop offset="100%" style="stop-color:#9b59b6;stop-opacity:0.35"/>
+          </linearGradient>
+          <linearGradient id="beam3" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#fff;stop-opacity:0.8"/>
+            <stop offset="45%" style="stop-color:#4d96ff;stop-opacity:0.65"/>
+            <stop offset="100%" style="stop-color:#9b59b6;stop-opacity:0.4"/>
+          </linearGradient>
+        </defs>
+        <!-- Prism triangle (Dark Side of the Moon style) -->
+        <polygon points="160,50 230,270 90,270" fill="rgba(20,20,25,0.6)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <!-- Rainbow beams emanating from prism -->
+        <rect class="prism-beam" x="155" y="160" width="140" height="5" fill="url(#beam1)" transform="rotate(-30 160 160)"/>
+        <rect class="prism-beam" x="155" y="160" width="140" height="5" fill="url(#beam2)" transform="rotate(-20 160 160)"/>
+        <rect class="prism-beam" x="155" y="160" width="140" height="5" fill="url(#beam3)" transform="rotate(-10 160 160)"/>
+        <rect class="prism-beam" x="155" y="160" width="140" height="5" fill="url(#beam1)" transform="rotate(0 160 160)"/>
+        <rect class="prism-beam" x="155" y="160" width="140" height="5" fill="url(#beam2)" transform="rotate(10 160 160)"/>
+        <rect class="prism-beam" x="155" y="160" width="140" height="5" fill="url(#beam3)" transform="rotate(20 160 160)"/>
+        <rect class="prism-beam" x="155" y="160" width="140" height="5" fill="url(#beam1)" transform="rotate(30 160 160)"/>
+      </svg>
+      <div class="tagline">
+        <span>Cloud agnostic</span>
+        <span class="dot">•</span>
+        <span>LLM agnostic</span>
+        <span class="dot">•</span>
+        <span>Open ecosystem</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button type="button" id="btnRun">▶ Play Run → Prism</button>
+    <button type="button" id="btnPrism">▶ Skip to Prism</button>
+  </div>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const btnRun = document.getElementById('btnRun');
+    const btnPrism = document.getElementById('btnPrism');
+
+    btnRun.addEventListener('click', () => {
+      stage.classList.remove('phase-prism');
+      stage.classList.add('phase-run');
+      setTimeout(() => {
+        stage.classList.remove('phase-run');
+        stage.classList.add('phase-prism');
+      }, 3500);
+    });
+
+    btnPrism.addEventListener('click', () => {
+      stage.classList.remove('phase-run');
+      stage.classList.add('phase-prism');
+    });
+  </script>
+</body>
+</html>
